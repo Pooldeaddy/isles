@@ -1,0 +1,6 @@
+build/
+Vendor/adaptador/
+xcuserdata/
+.DS_Store
+video/
+Archivo/NOTCH/instaladores/

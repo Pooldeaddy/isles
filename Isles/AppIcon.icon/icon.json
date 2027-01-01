@@ -1,0 +1,9 @@
+{
+  "fill" : { "solid" : "srgb:0.16471,0.10588,0.41961,1.00000" },
+  "groups" : [
+    { "layers" : [ { "glass" : false, "image-name" : "iconos.svg", "name" : "iconos" } ], "shadow" : { "kind" : "none", "opacity" : 0.5 }, "translucency" : { "enabled" : false, "value" : 0.5 } },
+    { "layers" : [ { "glass" : true, "image-name" : "islas.svg", "name" : "islas" } ], "shadow" : { "kind" : "neutral", "opacity" : 0.6 }, "translucency" : { "enabled" : true, "value" : 0.35 } },
+    { "layers" : [ { "glass" : false, "image-name" : "sol.svg", "name" : "sol" }, { "glass" : false, "image-name" : "cielo.svg", "name" : "cielo" } ], "shadow" : { "kind" : "none", "opacity" : 0.5 }, "translucency" : { "enabled" : false, "value" : 0.5 } }
+  ],
+  "supported-platforms" : { "squares" : [ "macOS" ] }
+}

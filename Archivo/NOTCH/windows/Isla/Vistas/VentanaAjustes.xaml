@@ -1,0 +1,73 @@
+<Window x:Class="Isla.Vistas.VentanaAjustes"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:sys="clr-namespace:System;assembly=mscorlib"
+        Title="Ajustes de Isla" Width="460" Height="560" ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen" FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="13">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24">
+            <TextBlock Text="Apariencia" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,8"/>
+            <CheckBox Content="Ocultar la isla cuando no hay actividad" IsChecked="{Binding OcultarEnReposo}" Margin="0,4"/>
+
+            <TextBlock Text="Posición" FontSize="16" FontWeight="SemiBold" Margin="0,18,0,8"/>
+            <DockPanel Margin="0,4">
+                <TextBlock Text="Separación del borde" VerticalAlignment="Center" Width="150"/>
+                <Slider Minimum="0" Maximum="80" Value="{Binding SeparacionBorde}" x:Name="ControlSeparacion" ValueChanged="AlMoverPosicion"/>
+            </DockPanel>
+            <DockPanel Margin="0,4">
+                <TextBlock Text="Posición horizontal" VerticalAlignment="Center" Width="150"/>
+                <Slider Minimum="-1" Maximum="1" Value="{Binding PosicionHorizontal}" x:Name="ControlHorizontal" ValueChanged="AlMoverPosicion"
+                        TickPlacement="BottomRight" Ticks="0"/>
+            </DockPanel>
+            <Button Content="Restablecer posición" HorizontalAlignment="Left" Padding="12,4" Margin="0,4" Click="AlRestablecerPosicion"/>
+            <CheckBox Content="Seguir al cursor entre pantallas" IsChecked="{Binding SeguirCursor}" Margin="0,4"/>
+
+            <TextBlock Text="Comportamiento" FontSize="16" FontWeight="SemiBold" Margin="0,18,0,8"/>
+            <CheckBox Content="Expandir al pasar el cursor" IsChecked="{Binding ExpandirAlPasar}" Margin="0,4"/>
+            <DockPanel Margin="0,4">
+                <TextBlock Text="Retardo de expansión" VerticalAlignment="Center"/>
+                <ComboBox HorizontalAlignment="Right" Width="140" SelectedValuePath="Tag" SelectedValue="{Binding RetardoExpansionMs}">
+                    <ComboBoxItem Content="Inmediato"><ComboBoxItem.Tag><sys:Int32>0</sys:Int32></ComboBoxItem.Tag></ComboBoxItem>
+                    <ComboBoxItem Content="Corto"><ComboBoxItem.Tag><sys:Int32>150</sys:Int32></ComboBoxItem.Tag></ComboBoxItem>
+                    <ComboBoxItem Content="Medio"><ComboBoxItem.Tag><sys:Int32>350</sys:Int32></ComboBoxItem.Tag></ComboBoxItem>
+                    <ComboBoxItem Content="Largo"><ComboBoxItem.Tag><sys:Int32>600</sys:Int32></ComboBoxItem.Tag></ComboBoxItem>
+                </ComboBox>
+            </DockPanel>
+            <CheckBox x:Name="CasillaInicio" Content="Iniciar con Windows" Margin="0,4"/>
+
+            <TextBlock Text="En reproducción" FontSize="16" FontWeight="SemiBold" Margin="0,18,0,8"/>
+            <CheckBox Content="Mostrar la música en la isla" IsChecked="{Binding MostrarMultimedia}" Margin="0,4"/>
+            <CheckBox Content="Avisar al cambiar de canción" IsChecked="{Binding AvisoCancion}" Margin="0,4"/>
+
+            <TextBlock Text="Agentes de programación" FontSize="16" FontWeight="SemiBold" Margin="0,18,0,8"/>
+            <CheckBox Content="Mostrar Claude Code y Codex" IsChecked="{Binding MostrarAgentes}" Margin="0,4"/>
+            <CheckBox Content="Avisar al terminar o si necesitan respuesta" IsChecked="{Binding AvisosAgentes}" Margin="0,4"/>
+            <CheckBox Content="Con sonido" IsChecked="{Binding SonidoAgentes}" Margin="0,4"/>
+            <TextBlock TextWrapping="Wrap" Foreground="Gray" FontSize="11" Margin="0,2,0,0"
+                       Text="Isla lee en este equipo los registros de .claude y .codex de tu carpeta de usuario para conocer el estado, los tokens y las tareas. No envía nada."/>
+
+            <TextBlock Text="Calendario y recordatorios" FontSize="16" FontWeight="SemiBold" Margin="0,18,0,8"/>
+            <CheckBox Content="Mostrar eventos del calendario" IsChecked="{Binding MostrarCalendario}" Margin="0,4"/>
+            <DockPanel Margin="0,4">
+                <TextBlock Text="Avisar antes de un evento" VerticalAlignment="Center"/>
+                <ComboBox HorizontalAlignment="Right" Width="140" SelectedValuePath="Tag" SelectedValue="{Binding MinutosAvisoEvento}">
+                    <ComboBoxItem Content="1 min"><ComboBoxItem.Tag><sys:Int32>1</sys:Int32></ComboBoxItem.Tag></ComboBoxItem>
+                    <ComboBoxItem Content="5 min"><ComboBoxItem.Tag><sys:Int32>5</sys:Int32></ComboBoxItem.Tag></ComboBoxItem>
+                    <ComboBoxItem Content="10 min"><ComboBoxItem.Tag><sys:Int32>10</sys:Int32></ComboBoxItem.Tag></ComboBoxItem>
+                    <ComboBoxItem Content="15 min"><ComboBoxItem.Tag><sys:Int32>15</sys:Int32></ComboBoxItem.Tag></ComboBoxItem>
+                    <ComboBoxItem Content="30 min"><ComboBoxItem.Tag><sys:Int32>30</sys:Int32></ComboBoxItem.Tag></ComboBoxItem>
+                </ComboBox>
+            </DockPanel>
+
+            <TextBlock Text="Batería" FontSize="16" FontWeight="SemiBold" Margin="0,18,0,8"/>
+            <CheckBox Content="Avisos de carga y batería baja" IsChecked="{Binding AvisosBateria}" Margin="0,4"/>
+
+            <TextBlock Text="Portapapeles" FontSize="16" FontWeight="SemiBold" Margin="0,18,0,8"/>
+            <CheckBox Content="Guardar historial del portapapeles" IsChecked="{Binding HistorialPortapapeles}" Margin="0,4"/>
+            <TextBlock TextWrapping="Wrap" Foreground="Gray" FontSize="11" Margin="0,2,0,0"
+                       Text="Se guardan los últimos 15 textos copiados, solo en memoria. Se ignora lo que los gestores de contraseñas marcan como privado."/>
+
+            <Button Content="Guardar" HorizontalAlignment="Right" Padding="20,6" Margin="0,24,0,0" Click="AlGuardar" IsDefault="True"/>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

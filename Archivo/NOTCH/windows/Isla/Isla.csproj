@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Isla para Windows: WPF + APIs WinRT (multimedia, calendario, energía). -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.22621.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Isla</RootNamespace>
+    <AssemblyName>Isla</AssemblyName>
+    <Product>Isla</Product>
+    <Version>0.2.0</Version>
+    <ApplicationIcon>Isla.ico</ApplicationIcon>
+    <NeutralLanguage>es-ES</NeutralLanguage>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- Permite compilar (no ejecutar) desde macOS/Linux para validar el código. -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+</Project>
