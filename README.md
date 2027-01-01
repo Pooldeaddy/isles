@@ -6,7 +6,7 @@ Una barra de islas de Liquid Glass para macOS, con tus apps y widgets. Puede ocu
 
 **[Descargar la última versión](https://github.com/Pooldeaddy/isles/releases/latest)**
 
-Necesita macOS 27 y un Mac con Apple Silicon. Está firmada y notarizada por Apple.
+Necesita macOS 26 o posterior y un Mac con Apple Silicon. Está firmada y notarizada por Apple.
 
 Abre el `.dmg`, arrastra Isles a Aplicaciones y ábrela. Los ajustes están en su icono de la barra de menús.
 
